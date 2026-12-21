@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A simple club mentoring guide: what a mentor does, how to mentor a new member, and how to ask for a mentor.">
+<meta name="theme-color" content="#772432">
+<title>MentorPath · Club mentoring</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23772432'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='bold' fill='%23f2df74' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <div>
+        <p class="brand-name">MentorPath</p>
+        <p class="brand-tag">Club mentoring, one step at a time</p>
+      </div>
+    </div>
+    <span class="chip" id="stepsChip">Steps 0%</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HOME -->
+  <section class="view" id="home" aria-labelledby="home-title">
+    <div class="hero">
+      <p class="eyebrow">Where leaders are made</p>
+      <h1 id="home-title">A mentor makes the first steps easier</h1>
+      <p class="lead">A mentor takes a personal interest in a new member. A mentor is a role model, a coach and a friend. This site shows you what a mentor does, and how to get one.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#steps" data-goto="steps">Start the steps</a>
+        <a class="btn btn-ghost" href="#match" data-goto="match">Ask for a mentor</a>
+      </div>
+    </div>
+
+    <h2>What a mentor does</h2>
+    <ul class="list">
+      <li>Takes a personal interest in a new member (the mentee).</li>
+      <li>Serves as a role model, a coach and a confidante.</li>
+      <li>Offers knowledge, insight and wisdom that help the mentee.</li>
+      <li>Helps someone succeed, and learns new skills too.</li>
+    </ul>
+
+    <h2>New members do better with a mentor</h2>
+    <div class="cards">
+      <article class="card"><h3>Learn the program</h3><p>Mentors explain the Pathways program, the meeting roles and the chances to grow.</p></article>
+      <article class="card"><h3>Learn club customs</h3><p>Mentors show how the club works and what it does.</p></article>
+      <article class="card"><h3>Build confidence</h3><p>With help, new members feel sure of themselves sooner.</p></article>
+      <article class="card"><h3>Take part more</h3><p>Members who feel at home join in more club activities.</p></article>
+      <article class="card"><h3>Speak well, faster</h3><p>Mentors coach each speech, so members move ahead quicker.</p></article>
+    </div>
+
+    <h2>Clubs benefit too</h2>
+    <ul class="list">
+      <li><strong>More members.</strong> Members get involved fast.</li>
+      <li><strong>More happy members.</strong> Members learn and enjoy the club.</li>
+      <li><strong>More members stay.</strong> Happy members stay longer.</li>
+    </ul>
+
+    <div class="callout">
+      <h3>Already a member?</h3>
+      <p>Experienced members can have a mentor too. Want to be funnier? Better at speech structure? Ask a member who is strong in that skill.</p>
+      <a class="btn btn-ghost" href="#mentee" data-goto="mentee">See what to ask for</a>
+    </div>
+  </section>
+
+  <!-- MENTOR -->
+  <section class="view" id="mentor" aria-labelledby="mentor-title" hidden>
+    <p class="eyebrow">For mentors</p>
+    <h1 id="mentor-title">Are you ready to mentor?</h1>
+    <p class="lead">A good mentor has ten key qualities. Tick each one you have today. Your answers stay on this phone.</p>
+
+    <div class="progress-card">
+      <div class="progress-head">
+        <span>Your readiness</span>
+        <strong id="readyText">0 of 10</strong>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Mentor readiness" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="readyBar">
+        <span id="readyFill"></span>
+      </div>
+      <p class="progress-note" id="readyNote"></p>
+    </div>
+
+    <div class="checklist" id="qualityList">
+      <label class="check"><input type="checkbox" data-check data-group="ready" id="q1"><span class="box" aria-hidden="true"></span><span class="check-text"><strong>Available</strong>I can give at least 15 minutes a week. New members may need more at first.</span></label>
+      <label class="check"><input type="checkbox" data-check data-group="ready" id="q2"><span class="box" aria-hidden="true"></span><span class="check-text"><strong>Patient</strong>People learn at different speeds. I give the help each person needs.</span></label>
+      <label class="check"><input type="checkbox" data-check data-group="ready" id="q3"><span class="box" aria-hidden="true"></span><span class="check-text"><strong>Sensitive</strong>I use care and tact. I keep what the mentee tells me private.</span></label>
+      <label class="check"><input type="checkbox" data-check data-group="ready" id="q4"><span class="box" aria-hidden="true"></span><span class="check-text"><strong>Respectful</strong>I respect the differences between me, the mentee and other members.</span></label>
+      <label class="check"><input type="checkbox" data-check data-group="ready" id="q5"><span class="box" aria-hidden="true"></span><span class="check-text"><strong>Flexible</strong>I adapt when plans change. The mentee may make choices I would not make.</span></label>
+      <label class="check"><input type="checkbox" data-check data-group="ready" id="q6"><span class="box" aria-hidden="true"></span><span class="check-text"><strong>Supportive</strong>I show pride in my club and what it does for members.</span></label>
+      <label class="check"><input type="checkbox" data-check data-group="ready" id="q7"><span class="box" aria-hidden="true"></span><span class="check-text"><strong>Knowledgeable</strong>I know the club, the education program, meeting roles and the Toastmasters structure.</span></label>
+      <label class="check"><input type="checkbox" data-check data-group="ready" id="q8"><span class="box" aria-hidden="true"></span><span class="check-text"><strong>Confident</strong>I am sure of myself and friendly with people.</span></label>
+      <label class="check"><input type="checkbox" data-check data-group="ready" id="q9"><span class="box" aria-hidden="true"></span><span class="check-text"><strong>A good listener</strong>I listen well. Often that is all the mentee needs to sort a problem out.</span></label>
+      <label class="check"><input type="checkbox" data-check data-group="ready" id="q10"><span class="box" aria-hidden="true"></span><span class="check-text"><strong>Care for others</strong>I truly want to help people do well.</span></label>
+    </div>
+
+    <h2>What you get as a mentor</h2>
+    <ul class="list">
+      <li><strong>You learn from your mentee.</strong> Mentees bring new ideas and views.</li>
+      <li><strong>You stay sharp.</strong> You keep using your own skills.</li>
+      <li><strong>You help someone.</strong> That feels good, and it shows what you can do.</li>
+      <li><strong>You get thanks.</strong> Members respect mentors, and mentees thank them.</li>
+    </ul>
+
+    <div class="callout">
+      <h3>Now offer your help</h3>
+      <p>Tell the Vice President Education that you can mentor. Then fill in the match form.</p>
+      <a class="btn btn-primary" href="#match" data-goto="match">Offer to mentor</a>
+    </div>
+  </section>
+
+  <!-- MENTEE -->
+  <section class="view" id="mentee" aria-labelledby="mentee-title" hidden>
+    <p class="eyebrow">For mentees</p>
+    <h1 id="mentee-title">Get the most from your mentor</h1>
+    <p class="lead">A mentor helps you learn the program, the club and the skills you want. You also have a part to play.</p>
+
+    <h2>What a good mentee does</h2>
+    <ul class="list numbered">
+      <li><strong>Be eager to learn.</strong> Take on new challenges.</li>
+      <li><strong>Be open to feedback.</strong> Feedback is a chance to get better.</li>
+      <li><strong>Be open to new ideas.</strong> Try to see things another way.</li>
+      <li><strong>Be loyal.</strong> Do not break a trust.</li>
+      <li><strong>Be grateful.</strong> Your mentor gives you their time.</li>
+    </ul>
+
+    <h2>What to ask your mentor</h2>
+    <ul class="list">
+      <li>How does a club meeting work?</li>
+      <li>What are the club customs, awards and events?</li>
+      <li>How do I sign up for the Ice Breaker and for meeting roles?</li>
+      <li>Which resources can I use? The club library, the magazine, conferences?</li>
+      <li>How can I become an officer or enter a speech contest?</li>
+      <li>How does Toastmasters work beyond my club?</li>
+    </ul>
+
+    <div class="callout">
+      <h3>A limited time together</h3>
+      <p>Mentoring teaches you to work on your own. When you can do that, you no longer need a mentor. Most of the time you stay good friends.</p>
+    </div>
+
+    <a class="btn btn-primary" href="#match" data-goto="match">Ask for a mentor</a>
+  </section>
+
+  <!-- STEPS -->
+  <section class="view" id="steps" aria-labelledby="steps-title" hidden>
+    <p class="eyebrow">The mentoring steps</p>
+    <h1 id="steps-title">Your mentoring plan</h1>
+    <p class="lead">Do these steps over weeks, not all at once. Tick a step when it is done. This phone keeps your progress.</p>
+
+    <div class="progress-card sticky-progress">
+      <div class="progress-head">
+        <span>Steps done</span>
+        <strong id="stepsText">0 of 14</strong>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Mentoring steps done" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="stepsBar">
+        <span id="stepsFill"></span>
+      </div>
+      <p class="progress-note" id="stepsNote">Start with the first meeting.</p>
+    </div>
+
+    <div id="stepsList"></div>
+
+    <button class="btn btn-ghost btn-small" id="resetSteps" type="button">Clear all ticks</button>
+  </section>
+
+  <!-- MATCH -->
+  <section class="view" id="match" aria-labelledby="match-title" hidden>
+    <p class="eyebrow">Match up</p>
+    <h1 id="match-title">Ask for a mentoring partner</h1>
+    <p class="lead">Fill in this short form. Give the result to your Vice President Education. They run the club mentor program.</p>
+
+    <form id="matchForm" novalidate>
+      <fieldset>
+        <legend>I want to</legend>
+        <div class="chips" role="radiogroup" aria-label="Your role">
+          <label class="chip-choice"><input type="radio" name="role" value="Find a mentor" checked><span>Find a mentor</span></label>
+          <label class="chip-choice"><input type="radio" name="role" value="Be a mentor"><span>Be a mentor</span></label>
+          <label class="chip-choice"><input type="radio" name="role" value="Both"><span>Both</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="First and last name" required>
+        <p class="error" id="nameError" hidden>Please write your name.</p>
+      </div>
+
+      <div class="field">
+        <label for="club">Club name <span class="hint">(optional)</span></label>
+        <input id="club" name="club" type="text" placeholder="For example: City Speakers">
+      </div>
+
+      <fieldset>
+        <legend>What do you want to work on?</legend>
+        <div class="chips" id="goalChips">
+          <label class="chip-choice"><input type="checkbox" name="goals" value="Confidence"><span>Confidence</span></label>
+          <label class="chip-choice"><input type="checkbox" name="goals" value="The Ice Breaker"><span>The Ice Breaker</span></label>
+          <label class="chip-choice"><input type="checkbox" name="goals" value="Speech structure"><span>Speech structure</span></label>
+          <label class="chip-choice"><input type="checkbox" name="goals" value="Humor"><span>Humor</span></label>
+          <label class="chip-choice"><input type="checkbox" name="goals" value="Leadership"><span>Leadership</span></label>
+          <label class="chip-choice"><input type="checkbox" name="goals" value="Contests"><span>Contests</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="time">Best time to meet <span class="hint">(optional)</span></label>
+        <input id="time" name="time" type="text" placeholder="For example: weekday evenings">
+      </div>
+
+      <div class="field">
+        <label for="contact">Email or phone</label>
+        <input id="contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="So your partner can reach you" required>
+        <p class="error" id="contactError" hidden>Please add an email or a phone number.</p>
+      </div>
+
+      <button class="btn btn-primary btn-wide" type="submit">Save my match request</button>
+      <p class="small-note">Your details stay in this browser only. Nothing is sent to a server.</p>
+    </form>
+
+    <h2>Your requests</h2>
+    <div id="requestList" class="request-list"></div>
+  </section>
+
+</main>
+
+<nav class="tabbar" aria-label="Main tabs">
+  <button class="tab" data-view="home" type="button" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>
+    <span>Home</span>
+  </button>
+  <button class="tab" data-view="mentor" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    <span>Mentor</span>
+  </button>
+  <button class="tab" data-view="mentee" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></svg>
+    <span>Mentee</span>
+  </button>
+  <button class="tab" data-view="steps" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <span>Steps</span>
+  </button>
+  <button class="tab" data-view="match" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.4-7 10-7 10z"/></svg>
+    <span>Match</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
