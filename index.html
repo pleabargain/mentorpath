@@ -21,7 +21,13 @@
         <p class="brand-tag">Club mentoring, one step at a time</p>
       </div>
     </div>
-    <span class="chip" id="stepsChip">Steps 0%</span>
+    <div class="topbar-tools">
+      <span class="chip" id="stepsChip">Steps 0%</span>
+      <div class="fontctl" role="group" aria-label="Text size">
+        <button class="fontbtn" id="fontDown" type="button" aria-label="Smaller text">A−</button>
+        <button class="fontbtn" id="fontUp" type="button" aria-label="Larger text">A+</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -62,6 +68,19 @@
       <li><strong>More happy members.</strong> Members learn and enjoy the club.</li>
       <li><strong>More members stay.</strong> Happy members stay longer.</li>
     </ul>
+
+    <section class="share" aria-labelledby="share-title">
+      <h2 id="share-title">Share this guide</h2>
+      <p class="share-note">Send it to a club member, or post it on a social site.</p>
+      <button class="btn btn-primary btn-wide" id="shareNative" type="button">Share</button>
+      <div class="share-links">
+        <a class="btn btn-ghost share-link" id="shareWhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-ghost share-link" id="shareTelegram" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn-ghost share-link" id="shareX" target="_blank" rel="noopener">X</a>
+        <a class="btn btn-ghost share-link" id="shareLinkedIn" target="_blank" rel="noopener">LinkedIn</a>
+        <button class="btn btn-ghost share-link" id="shareCopy" type="button">Copy link</button>
+      </div>
+    </section>
 
     <div class="callout">
       <h3>Already a member?</h3>

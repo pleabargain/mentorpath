@@ -289,6 +289,80 @@
     $('#requestList').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
+  /* ---------- text size ---------- */
+  const SIZE_KEY = 'mentorpath.textscale';
+  const SIZES = [0.85, 0.95, 1, 1.1, 1.25, 1.4];
+  let sizeIndex = 2;
+  try {
+    const saved = parseFloat(localStorage.getItem(SIZE_KEY));
+    const found = SIZES.indexOf(saved);
+    if (found !== -1) sizeIndex = found;
+  } catch (e) {
+    /* ignore */
+  }
+
+  const fontDown = $('#fontDown');
+  const fontUp = $('#fontUp');
+
+  function applyTextSize() {
+    document.documentElement.style.setProperty('--text-scale', String(SIZES[sizeIndex]));
+    fontDown.disabled = sizeIndex === 0;
+    fontUp.disabled = sizeIndex === SIZES.length - 1;
+    try {
+      localStorage.setItem(SIZE_KEY, String(SIZES[sizeIndex]));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  fontDown.addEventListener('click', () => {
+    if (sizeIndex > 0) { sizeIndex -= 1; applyTextSize(); toast('Text size: ' + Math.round(SIZES[sizeIndex] * 100) + '%'); }
+  });
+  fontUp.addEventListener('click', () => {
+    if (sizeIndex < SIZES.length - 1) { sizeIndex += 1; applyTextSize(); toast('Text size: ' + Math.round(SIZES[sizeIndex] * 100) + '%'); }
+  });
+
+  /* ---------- share ---------- */
+  const shareUrl = location.origin + location.pathname;
+  const shareTitle = 'MentorPath · Club mentoring';
+  const shareText = 'A simple club mentoring guide: what a mentor does, how to mentor, and how to ask for a mentor.';
+  const encUrl = encodeURIComponent(shareUrl);
+  const encText = encodeURIComponent(shareText);
+
+  $('#shareWhatsApp').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + shareUrl);
+  $('#shareTelegram').href = 'https://t.me/share/url?url=' + encUrl + '&text=' + encText;
+  $('#shareX').href = 'https://twitter.com/intent/tweet?url=' + encUrl + '&text=' + encText;
+  $('#shareLinkedIn').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encUrl;
+
+  const shareNative = $('#shareNative');
+  if (navigator.share) {
+    shareNative.addEventListener('click', () => {
+      navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).catch(() => {});
+    });
+  } else {
+    shareNative.hidden = true;
+  }
+
+  $('#shareCopy').addEventListener('click', () => {
+    const done = () => toast('Link copied');
+    const fallback = () => {
+      const box = document.createElement('textarea');
+      box.value = shareUrl;
+      box.setAttribute('readonly', '');
+      box.style.position = 'fixed';
+      box.style.opacity = '0';
+      document.body.append(box);
+      box.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('Copy failed. Select the address bar.'); }
+      box.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+
   /* ---------- routing ---------- */
   const tabs = $$('.tab');
 
@@ -325,6 +399,7 @@
   });
 
   /* ---------- start ---------- */
+  applyTextSize();
   updateSteps();
   updateReady();
   renderRequests();
